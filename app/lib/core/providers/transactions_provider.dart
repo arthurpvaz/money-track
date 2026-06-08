@@ -5,7 +5,6 @@ import '../api/api_client.dart';
 import '../api/endpoints.dart';
 import '../models/transaction.dart';
 
-// Currently selected month filter
 final selectedMonthProvider = StateProvider<DateTime>((ref) => DateTime.now());
 
 final transactionsProvider = StateNotifierProvider<TransactionsNotifier, AsyncValue<List<Transaction>>>((ref) {
@@ -15,6 +14,7 @@ final transactionsProvider = StateNotifierProvider<TransactionsNotifier, AsyncVa
 
 final monthlySummaryProvider = FutureProvider.autoDispose.family<MonthlySummary, String>((ref, month) async {
   final client = ref.read(apiClientProvider);
+  if (!await client.hasToken()) return MonthlySummary.empty();
   final response = await client.dio.get(Endpoints.reportsMonthly, queryParameters: {'month': month});
   return MonthlySummary.fromJson(response.data as Map<String, dynamic>);
 });
@@ -31,6 +31,7 @@ class TransactionsNotifier extends StateNotifier<AsyncValue<List<Transaction>>> 
       '${_month.year.toString().padLeft(4, '0')}-${_month.month.toString().padLeft(2, '0')}';
 
   Future<void> load() async {
+    if (!await _client.hasToken()) return;
     state = const AsyncValue.loading();
     try {
       final response = await _client.dio.get(

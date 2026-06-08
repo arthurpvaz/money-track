@@ -17,6 +17,7 @@ class AccountsNotifier extends StateNotifier<AsyncValue<List<Account>>> {
   }
 
   Future<void> load() async {
+    if (!await _client.hasToken()) return;
     state = const AsyncValue.loading();
     try {
       final response = await _client.dio.get(Endpoints.accounts);

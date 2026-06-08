@@ -10,7 +10,6 @@ class AppTheme {
 
   static ThemeData get light => ThemeData(
         useMaterial3: true,
-        fontFamily: 'Inter',
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.light,
@@ -22,13 +21,12 @@ class AppTheme {
           elevation: 0,
           centerTitle: false,
           titleTextStyle: TextStyle(
-            fontFamily: 'Inter',
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Color(0xFF111827),
           ),
         ),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           color: Colors.white,
@@ -58,7 +56,6 @@ class AppTheme {
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             textStyle: const TextStyle(
-              fontFamily: 'Inter',
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -68,7 +65,6 @@ class AppTheme {
 
   static ThemeData get dark => ThemeData(
         useMaterial3: true,
-        fontFamily: 'Inter',
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.dark,
@@ -80,13 +76,12 @@ class AppTheme {
           elevation: 0,
           centerTitle: false,
           titleTextStyle: TextStyle(
-            fontFamily: 'Inter',
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Color(0xFFF9FAFB),
           ),
         ),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           color: const Color(0xFF1E293B),
@@ -116,7 +111,6 @@ class AppTheme {
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             textStyle: const TextStyle(
-              fontFamily: 'Inter',
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),

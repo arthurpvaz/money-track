@@ -1,19 +1,59 @@
-# Backend
+# ─── Backend (Go) ─────────────────────────────────────────────────────────────
 backend/.env
-backend/money-track.db
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
 backend/server
+backend/tmp/
 
-# Flutter
+# ─── Flutter / Dart ───────────────────────────────────────────────────────────
 app/.dart_tool/
 app/.flutter-plugins
 app/.flutter-plugins-dependencies
+app/.packages
 app/build/
-app/pubspec.lock
+app/coverage/
+
+# pubspec.lock is intentionally NOT ignored for apps (ensures reproducible builds)
+
+# Generated files
+app/**/*.g.dart
+app/**/*.freezed.dart
+
+# ─── iOS ──────────────────────────────────────────────────────────────────────
 app/ios/Pods/
 app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/app.flx
+app/ios/Flutter/app.zip
+app/ios/Flutter/flutter_assets/
+app/ios/ServiceDefinitions.json
+app/ios/Runner/GeneratedPluginRegistrant.*
+
+# ─── Android ──────────────────────────────────────────────────────────────────
 app/android/.gradle/
 app/android/local.properties
+app/android/key.properties
+app/android/app/google-services.json
 
-# General
+# ─── macOS ────────────────────────────────────────────────────────────────────
+app/macos/Flutter/GeneratedPluginRegistrant.swift
+app/macos/Flutter/Flutter-Debug.xcconfig
+app/macos/Flutter/Flutter-Release.xcconfig
+app/macos/Pods/
+
+# ─── Web ──────────────────────────────────────────────────────────────────────
+app/web/flutter_service_worker.js
+
+# ─── General ──────────────────────────────────────────────────────────────────
 .DS_Store
+**/.DS_Store
+Thumbs.db
 *.log
+*.orig
+.idea/
+.vscode/
+*.swp
+*.swo

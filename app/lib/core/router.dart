@@ -14,7 +14,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authProvider);
 
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/login',
     redirect: (context, state) {
       final isLoading = authState == AuthStatus.loading;
       final isAuthenticated = authState == AuthStatus.authenticated;

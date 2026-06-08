@@ -17,6 +17,7 @@ class CategoriesNotifier extends StateNotifier<AsyncValue<List<Category>>> {
   }
 
   Future<void> load() async {
+    if (!await _client.hasToken()) return;
     state = const AsyncValue.loading();
     try {
       final response = await _client.dio.get(Endpoints.categories);

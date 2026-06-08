@@ -3,19 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/api_client.dart';
 import '../api/endpoints.dart';
+import 'accounts_provider.dart';
+import 'categories_provider.dart';
+import 'transactions_provider.dart';
 
 enum AuthStatus { loading, authenticated, unauthenticated }
 
 final authProvider = StateNotifierProvider<AuthNotifier, AuthStatus>((ref) {
-  return AuthNotifier(ref.read(apiClientProvider));
+  return AuthNotifier(ref);
 });
 
 class AuthNotifier extends StateNotifier<AuthStatus> {
-  final ApiClient _client;
+  final Ref _ref;
 
-  AuthNotifier(this._client) : super(AuthStatus.loading) {
+  AuthNotifier(this._ref) : super(AuthStatus.loading) {
     _checkToken();
   }
+
+  ApiClient get _client => _ref.read(apiClientProvider);
 
   Future<void> _checkToken() async {
     final has = await _client.hasToken();
@@ -31,6 +36,12 @@ class AuthNotifier extends StateNotifier<AuthStatus> {
       final token = response.data['token'] as String;
       await _client.saveToken(token);
       state = AuthStatus.authenticated;
+
+      // reload all data providers now that the token is available
+      _ref.invalidate(accountsProvider);
+      _ref.invalidate(categoriesProvider);
+      _ref.invalidate(transactionsProvider);
+
       return null;
     } on DioException catch (e) {
       final msg = e.response?.data?['error'] as String? ?? 'Erro ao fazer login';

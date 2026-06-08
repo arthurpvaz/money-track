@@ -1,0 +1,19 @@
+# Backend
+backend/.env
+backend/money-track.db
+backend/server
+
+# Flutter
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/pubspec.lock
+app/ios/Pods/
+app/ios/.symlinks/
+app/android/.gradle/
+app/android/local.properties
+
+# General
+.DS_Store
+*.log

@@ -1,0 +1,331 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 1rem 0; }
+.section { margin-bottom: 2rem; }
+.section-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.5rem;
+}
+.icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.icon-teal { background: #E1F5EE; color: #0F6E56; }
+.icon-blue { background: #E6F1FB; color: #185FA5; }
+.icon-amber { background: #FAEEDA; color: #854F0B; }
+.icon-purple { background: #EEEDFE; color: #534AB7; }
+.icon-coral { background: #FAECE7; color: #993C1D; }
+.icon-green { background: #EAF3DE; color: #3B6D11; }
+@media (prefers-color-scheme: dark) {
+  .icon-teal { background: #085041; color: #9FE1CB; }
+  .icon-blue { background: #0C447C; color: #B5D4F4; }
+  .icon-amber { background: #633806; color: #FAC775; }
+  .icon-purple { background: #3C3489; color: #CECBF6; }
+  .icon-coral { background: #712B13; color: #F5C4B3; }
+  .icon-green { background: #27500A; color: #C0DD97; }
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+.req-list {
+  list-style: none;
+  margin-top: 0.6rem;
+}
+.req-list li {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  padding: 3px 0;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+.req-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  top: 4px;
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-right: 4px;
+  margin-top: 2px;
+}
+.badge-must { background: #FAECE7; color: #712B13; }
+.badge-should { background: #FAEEDA; color: #633806; }
+.badge-nice { background: #E1F5EE; color: #085041; }
+@media (prefers-color-scheme: dark) {
+  .badge-must { background: #4A1B0C; color: #F0997B; }
+  .badge-should { background: #412402; color: #FAC775; }
+  .badge-nice { background: #04342C; color: #9FE1CB; }
+}
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.metric {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+.metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.priority-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.priority-row:last-child { border-bottom: none; }
+.priority-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  min-width: 20px;
+  margin-top: 2px;
+}
+.priority-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+.priority-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 1px; }
+.phase-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0.75rem;
+}
+.phase-item {
+  flex: 1;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.phase-1 { background: #E6F1FB; color: #0C447C; }
+.phase-2 { background: #FAEEDA; color: #633806; }
+.phase-3 { background: #E1F5EE; color: #085041; }
+@media (prefers-color-scheme: dark) {
+  .phase-1 { background: #042C53; color: #B5D4F4; }
+  .phase-2 { background: #412402; color: #FAC775; }
+  .phase-3 { background: #04342C; color: #9FE1CB; }
+}
+.phase-label { font-size: 10px; opacity: 0.7; margin-bottom: 2px; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1.5rem 0; }
+</style>
+
+<div class="wrap">
+  <h2 style="font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">Análise de Requisitos</h2>
+  <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem;">Ferramenta de controle de gastos pessoal · Mobile (iOS/Android)</p>
+
+  <div class="section">
+    <div class="section-title">Visão geral</div>
+    <div class="grid2">
+      <div class="metric"><div class="metric-val">6</div><div class="metric-label">módulos principais</div></div>
+      <div class="metric"><div class="metric-val">3</div><div class="metric-label">fases de entrega</div></div>
+      <div class="metric"><div class="metric-val">1</div><div class="metric-label">usuário</div></div>
+      <div class="metric"><div class="metric-val">Mobile</div><div class="metric-label">plataforma alvo</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Módulos e requisitos funcionais</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-wrap icon-teal"><i class="ti ti-plus" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Registro de transações</div>
+          <div class="card-sub">Lançamento rápido de gastos e receitas</div>
+        </div>
+      </div>
+      <ul class="req-list">
+        <li>Registrar gasto ou receita com valor, data, categoria e descrição</li>
+        <li>Lançamento rápido pela tela inicial (1 toque)</li>
+        <li>Suporte a múltiplos tipos: débito, crédito, pix, dinheiro</li>
+        <li>Edição e exclusão de lançamentos</li>
+        <li>Foto de comprovante / nota fiscal (opcional)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-wrap icon-blue"><i class="ti ti-tag" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Categorização de despesas</div>
+          <div class="card-sub">Organização e classificação dos gastos</div>
+        </div>
+      </div>
+      <ul class="req-list">
+        <li>Categorias padrão (alimentação, transporte, saúde, lazer etc.)</li>
+        <li>Criação e edição de categorias personalizadas</li>
+        <li>Subcategorias (ex: Alimentação → Restaurante, Mercado)</li>
+        <li>Cor e ícone por categoria para identificação visual</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-wrap icon-amber"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Controle de cartão de crédito</div>
+          <div class="card-sub">Gestão de faturas e limites</div>
+        </div>
+      </div>
+      <ul class="req-list">
+        <li>Cadastro de cartões com limite e dia de fechamento/vencimento</li>
+        <li>Agrupamento de compras por fatura mensal</li>
+        <li>Alerta de vencimento de fatura</li>
+        <li>Parcelamento: distribuição automática do valor nas faturas futuras</li>
+        <li>Indicador de limite disponível vs. utilizado</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-wrap icon-purple"><i class="ti ti-repeat" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Contas recorrentes</div>
+          <div class="card-sub">Lançamentos automáticos periódicos</div>
+        </div>
+      </div>
+      <ul class="req-list">
+        <li>Cadastro de despesas fixas (aluguel, planos, assinaturas)</li>
+        <li>Frequência configurável: diária, semanal, mensal, anual</li>
+        <li>Lançamento automático ou com confirmação manual</li>
+        <li>Notificação antes do vencimento</li>
+        <li>Pausa ou cancelamento de recorrência</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-wrap icon-coral"><i class="ti ti-wallet" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Múltiplas contas / carteiras</div>
+          <div class="card-sub">Saldos separados por conta</div>
+        </div>
+      </div>
+      <ul class="req-list">
+        <li>Criar contas: corrente, poupança, dinheiro, investimentos</li>
+        <li>Saldo individual por conta e saldo total consolidado</li>
+        <li>Transferência entre contas (sem duplicar receita/despesa)</li>
+        <li>Ocultar contas do saldo total (ex: reserva de emergência)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-wrap icon-green"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Relatórios e gráficos</div>
+          <div class="card-sub">Visualização e análise financeira</div>
+        </div>
+      </div>
+      <ul class="req-list">
+        <li>Resumo mensal: receitas, despesas, saldo do período</li>
+        <li>Gráfico de pizza por categoria</li>
+        <li>Gráfico de evolução do saldo (linha temporal)</li>
+        <li>Comparativo mês a mês</li>
+        <li>Filtro por período, conta ou categoria</li>
+        <li>Exportação em CSV ou PDF</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Priorização (MoSCoW)</div>
+    <div class="card">
+      <div class="priority-row">
+        <div class="priority-num">M</div>
+        <div>
+          <span class="badge badge-must">Must have</span>
+          <div class="priority-text">Registro de transações, categorias padrão, saldo por conta, contas recorrentes básicas, resumo mensal</div>
+        </div>
+      </div>
+      <div class="priority-row">
+        <div class="priority-num">S</div>
+        <div>
+          <span class="badge badge-should">Should have</span>
+          <div class="priority-text">Controle de cartão com faturas, parcelamentos, gráficos, filtros, transferências entre contas</div>
+        </div>
+      </div>
+      <div class="priority-row">
+        <div class="priority-num">C</div>
+        <div>
+          <span class="badge badge-nice">Could have</span>
+          <div class="priority-text">Foto de comprovante, subcategorias, exportação CSV/PDF, alertas de vencimento, comparativo mês a mês</div>
+        </div>
+      </div>
+      <div class="priority-row">
+        <div class="priority-num">W</div>
+        <div>
+          <span class="badge" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Won't have (agora)</span>
+          <div class="priority-text">Metas de poupança, sincronização bancária automática, multi-usuário</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Requisitos não-funcionais</div>
+    <div class="card">
+      <ul class="req-list">
+        <li>Dados armazenados localmente no dispositivo (sem obrigatoriedade de conta online)</li>
+        <li>Backup opcional em nuvem (Google Drive / iCloud)</li>
+        <li>Interface leve e rápida — lançamento em menos de 10 segundos</li>
+        <li>Suporte a temas claro e escuro</li>
+        <li>Proteção com biometria / PIN</li>
+        <li>Disponível offline — 100% funcional sem internet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Plano de entregas sugerido</div>
+    <div class="phase-bar">
+      <div class="phase-item phase-1"><div class="phase-label">Fase 1 · MVP</div>Contas, lançamentos, categorias, resumo</div>
+      <div class="phase-item phase-2"><div class="phase-label">Fase 2</div>Cartão, parcelas, recorrências, gráficos</div>
+      <div class="phase-item phase-3"><div class="phase-label">Fase 3</div>Exportação, alertas, backup, subcategorias</div>
+    </div>
+    <p style="font-size: 12px; color: var(--color-text-tertiary);">Cada fase entrega valor independente — é possível usar o app já na fase 1.</p>
+  </div>
+
+  <div style="text-align:center; padding-top: 0.5rem;">
+    <button onclick="sendPrompt('Com base nessa análise de requisitos, qual stack técnica você sugere para desenvolver esse app mobile?')" style="font-size:13px; padding: 8px 16px; cursor:pointer; border-radius: var(--border-radius-md);">Qual stack usar para desenvolver? ↗</button>
+  </div>
+</div>
